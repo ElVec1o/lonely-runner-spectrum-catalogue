@@ -1,0 +1,25 @@
+{
+ "title": "Lonely runner spectrum catalogue and exact checker",
+ "upload_type": "dataset",
+ "description": "For a finite set V of positive integers let ML(V) = max over real t of min over v in V of the distance from tv to the nearest integer. This repository contains a small Rust crate (standard library only) that computes ML(V) as an exact fraction by two independent algorithms, decides ML(V) >= a/b exactly, and writes and re-checks certificates in the shape of the Lean lemma isML_of_check; and a catalogue of exact values in four tables: tight sets (ML = 1/(n+1)) for n up to 13; the least value of ML above 1/(n+1) and the sets attaining it in exhaustive windows for n = 2 to 8; the values of one-entry replacements of {1,...,N} for N up to 60 (Theorem V); and a table K(n) for n up to 211. Each row is checked by both algorithms and carries a value label (LEAN, TWO-IMPL or LITERATURE); each table carries a list-completeness label. Drafts of two OEIS sequences are included and have not been submitted. Not peer reviewed. The code, data and text were produced by Anthropic's Claude models under the direction of the author, Vico Bonfioli, who takes responsibility for the contents; no AI system is an author. Code is licensed Apache-2.0 and data and text CC-BY-4.0 (see LICENSE.md).",
+ "creators": [
+  {
+   "name": "Bonfioli, Vico"
+  }
+ ],
+ "license": "cc-by-4.0",
+ "version": "0.1.0",
+ "access_right": "open",
+ "related_identifiers": [
+  {
+   "relation": "isSupplementTo",
+   "identifier": "10.5281/zenodo.25553522",
+   "scheme": "doi"
+  },
+  {
+   "relation": "isSupplementTo",
+   "identifier": "10.5281/zenodo.24531020",
+   "scheme": "doi"
+  }
+ ]
+}

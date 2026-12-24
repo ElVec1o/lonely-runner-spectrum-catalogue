@@ -1,0 +1,11 @@
+Version 0.1.0 (2026-12-24): initial assembly.
+- Crate lonely 0.1.0 (Cargo.toml, src/, tests/, scripts/): Algorithm A (candidate times), Algorithm B (interval sweep and bisection),
+  exact decision ge, certificates in the shape of the Lean lemma isML_of_check with an independent checker, a Lean snippet emitter
+  (text only), table re-verification, window scans, the catalogue builder. Standard library only; no network.
+- data/: T1 (18 rows, tight sets n = 1..13), T2 (26 rows, second value n = 2..8), T3 (10,219 rows, Theorem V grid N <= 60, m <= 12),
+  T4 (209 rows, K(n), n = 3..211), tables.tsv (list-completeness labels), README.md (columns and labels).
+- certs/: 44 certificates (T1 and T2 rows), all accepted by 'lonely check'.
+- OEIS/drafts.md: drafts of two sequences, NOT SUBMITTED.
+- Checks run for this release: cargo test; 'lonely verify-table' on every table (all rows verified); 'lonely check' on every certificate;
+  window scans reproduce the set counts of Table 1 of doi:10.5281/zenodo.25553522.
+- No Lean program was run; the Lean statements cited in the tables were read at source.
