@@ -2,6 +2,7 @@
 
 Author: Vico Bonfioli (GitHub: ElVec1o). Version 0.1.0 (2026-12-24). Not peer reviewed. No priority is claimed for any value or list.
 Licence: code Apache-2.0, data and text CC-BY-4.0 (see `LICENSE.md`).
+Version DOI (0.1.0): 10.5281/zenodo.25607853; concept DOI (all versions): 10.5281/zenodo.25607852.
 
 ## What this is
 

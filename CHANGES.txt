@@ -9,3 +9,5 @@ Version 0.1.0 (2026-12-24): initial assembly.
 - Checks run for this release: cargo test; 'lonely verify-table' on every table (all rows verified); 'lonely check' on every certificate;
   window scans reproduce the set counts of Table 1 of doi:10.5281/zenodo.25553522.
 - No Lean program was run; the Lean statements cited in the tables were read at source.
+
+v0.1.0 DOI record (follow-up commit, no change to data or code): version DOI 10.5281/zenodo.25607853, concept DOI 10.5281/zenodo.25607852.

@@ -30,3 +30,10 @@ references:
     doi: 10.5281/zenodo.24531020
     repository-code: "https://github.com/ElVec1o/lonely-runner-one-entry-values"
     notes: "Concept DOI 10.5281/zenodo.24531019. Lean sources: 10.5281/zenodo.24531012."
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25607853
+    description: Version 0.1.0
+  - type: doi
+    value: 10.5281/zenodo.25607852
+    description: Concept DOI (all versions)
