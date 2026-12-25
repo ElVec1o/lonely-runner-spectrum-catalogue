@@ -2,9 +2,9 @@
 
 Author: Vico Bonfioli (GitHub: ElVec1o). Version 0.2.0 (2026-12-25). Not peer reviewed. No priority is claimed for any value or list.
 Licence: code (Rust crate, Lean sources, scripts, workflow) Apache-2.0, data and text CC-BY-4.0 (see `LICENSE.md`).
-Version DOIs: 0.1.0 10.5281/zenodo.25607853; 0.2.0 recorded in a follow-up commit once minted; concept DOI (all versions): 10.5281/zenodo.25607852.
+Version DOIs: 0.1.0 10.5281/zenodo.25607853; 0.2.0 recorded in a follow-up commit; concept DOI (all versions): 10.5281/zenodo.25607852.
 
-**Lean check pending: a continuous-integration build of the Lean files is being run; the result will be recorded in a follow-up version.**
+**Lean check: passed.** A clean build of the Lean files on GitHub Actions (run 51849685493, https://github.com/ElVec1o/lonely-runner-spectrum-catalogue/actions/runs/51849685493, 2026-12-25, about 6.5 minutes) built the 38 modules one target at a time with no error, and `#print axioms` of the 38 key theorems printed only subsets of `propext`, `Classical.choice`, `Quot.sound` (the job fails otherwise). A first run (51846304252) failed before any Lean ran, because the build script was not executable; the fix is the only change.
 
 ## What this is
 
@@ -84,13 +84,13 @@ Columns, the exact meaning of each label and the per-table completeness statemen
 * The two algorithms were written by the same author team and rely on the same fact about ML (a maximum is a fraction with denominator at most 2 max V). They share no code, but they are not independent in the sense of different authors. The certificates are checked by a third routine that follows the Lean lemma.
 * Sets above 2^18 are refused; large sets are slow (see Limits).
 * The Lean snippet generator is untested against a Lean installation.
-* The Lean files in `lean/` were compiled in the author's development tree; their clean build in this repository is pending (status line at the top). They formalise the K(n) function and its law, not the Rust crate, and the formal statements are not human-reviewed against the mathematical statements.
+* The Lean files in `lean/` were compiled in the author's development tree; their clean build in this repository passed on GitHub Actions (status line at the top). They formalise the K(n) function and its law, not the Rust crate, and the formal statements are not human-reviewed against the mathematical statements.
 * The catalogue does not contain results for n >= 9 windows beyond the tight sets of T1, and it does not copy any third-party table. Where the same set appears in the literature this repository gives a citation in `value_ref` or `source_of_set`; the cited papers were not redistributed.
 * The data are not peer reviewed.
 
 ## Lean 4 formalisation (`lean/`, new in 0.2.0)
 
-**Lean check pending: a continuous-integration build of the Lean files is being run; the result will be recorded in a follow-up version.** The files of `lean/` were compiled in the author's development tree on 2026-12-25 with standard axioms only (`propext`, `Classical.choice`, `Quot.sound`, or none); until a run of the workflow `.github/workflows/ci.yml` is recorded here, nothing in this section is a claim about a clean build of this repository. The workflow is triggered by hand only (`workflow_dispatch`). Layout and origin of every module: `lean/README.md`, `lean/VENDORED.md`; checks of the workflow: SHA-256 of every file, a source scan (no `sorry`, `native_decide`, `ofReduceBool`, `skipKernelTC` or added `axiom`), the 38 builds one target at a time (`scripts/ci/build.sh`), and `#print axioms` of 38 theorems (`scripts/ci/Axioms.lean`, `scripts/ci/axioms.py`). Never run a bare `lake build` on a small machine; build one target at a time as the script does.
+**Lean check: passed** (run 51849685493, 2026-12-25; see the top of this file). The files of `lean/` were also compiled in the author's development tree on 2026-12-25 with standard axioms only (`propext`, `Classical.choice`, `Quot.sound`, or none). The workflow is triggered by hand only (`workflow_dispatch`). Layout and origin of every module: `lean/README.md`, `lean/VENDORED.md`; checks of the workflow: SHA-256 of every file, a source scan (no `sorry`, `native_decide`, `ofReduceBool`, `skipKernelTC` or added `axiom`), the 38 builds one target at a time (`scripts/ci/build.sh`), and `#print axioms` of 38 theorems (`scripts/ci/Axioms.lean`, `scripts/ci/axioms.py`). Never run a bare `lake build` on a small machine; build one target at a time as the script does.
 
 **What is machine-checked** (modules `LRSpectrumFull.SpectrumLaws.*`, unconditional; no hypothesis other than the stated arithmetic ones):
 

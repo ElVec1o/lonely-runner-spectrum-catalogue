@@ -20,5 +20,5 @@ Version 0.2.0 (2026-12-25): Lean 4 formalisation added.
 - README.md: new section "Lean 4 formalisation" (what is machine-checked, conditional, only stated); statements about "no Lean program was run" narrowed to
   the 0.1.0 tables; LICENSE.md extended to the Lean sources, workflow and scripts (same two licences as before); CITATION.cff and .zenodo.json updated.
 - No change to the Rust crate, the data tables or the certificates.
-- Lean check pending: a continuous-integration build of the Lean files is being run; the result will be recorded in a follow-up version.
+- Lean check passed: GitHub Actions run 51849685493 (2026-12-25): BUILD PASS (38 modules), standard axioms only for the 38 key theorems. The first run (51846304252) failed before any Lean ran (build script not executable).
   The files were compiled in the author's development tree on 2026-12-25 with standard axioms only.
