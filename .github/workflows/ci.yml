@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: Apache-2.0
+# Clean build of the Lean files of this repository (38 modules: those vendored from the archive repository and the set `SpectrumLaws` with its
+# dependencies), compiled from the shipped sources one lake target at a time.  Only Mathlib and its dependencies come from
+# `lake exe cache get`.  No actions cache is used.  Triggered ONLY by hand (workflow_dispatch); never on push or pull request.
+# Steps: SHA-256 check of every file; source scan (no sorry / native_decide / added axiom); toolchain and Mathlib cache;
+# the 38 builds; `#print axioms` of the key theorems (the job FAILS on sorryAx or any axiom other than propext, Classical.choice,
+# Quot.sound).
+name: lean-build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: files are the files of the release; sources are clean
+        run: |
+          sha256sum -c --quiet SHA256SUMS
+          (cd lean && sha256sum -c --quiet VENDORED.sha256)
+          python3 scripts/ci/scan.py
+      - run: scripts/ci/setup.sh
+      - name: build the 38 modules, one target at a time
+        run: scripts/ci/build.sh
+      - name: axioms of the key theorems
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir -p out
+          cp scripts/ci/Axioms.lean out/Axioms.lean
+          cd lean
+          set -o pipefail
+          LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)" "$(lake env which lean)" ../out/Axioms.lean | tee ../out/axioms.txt
+          python3 ../scripts/ci/axioms.py ../out/axioms.txt ../scripts/ci/Axioms.lean
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result
+          path: |
+            out/axioms.txt
+            out/Axioms.lean
+            out/logs
+          overwrite: true

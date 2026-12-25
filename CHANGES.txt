@@ -11,3 +11,14 @@ Version 0.1.0 (2026-12-24): initial assembly.
 - No Lean program was run; the Lean statements cited in the tables were read at source.
 
 v0.1.0 DOI record (follow-up commit, no change to data or code): version DOI 10.5281/zenodo.25607853, concept DOI 10.5281/zenodo.25607852.
+
+Version 0.2.0 (2026-12-25): Lean 4 formalisation added.
+- lean/: lakefile.toml, lean-toolchain (Lean v4.30.0), lake-manifest.json (Mathlib v4.30.0), VENDORED.md and VENDORED.sha256, and the library
+  LRSpectrumFull of 38 modules (8,731 lines): the 13 modules of SpectrumLaws (Statements, KravitzFails, KDefs, KTable1..6, KLaw, FanSun, Count5, Audit)
+  and the vendored closure (LonelyNP, LonelyNPWindow, NearestInteger, MaxLoneliness, Sext6.Gen5.*, Sext6.Gap.*, RandomRunners.Count5Spec).
+- .github/workflows/ci.yml (manual trigger only) and scripts/ci/ (setup, one-target-at-a-time build, source scan, axiom audit of 38 theorems).
+- README.md: new section "Lean 4 formalisation" (what is machine-checked, conditional, only stated); statements about "no Lean program was run" narrowed to
+  the 0.1.0 tables; LICENSE.md extended to the Lean sources, workflow and scripts (same two licences as before); CITATION.cff and .zenodo.json updated.
+- No change to the Rust crate, the data tables or the certificates.
+- Lean check pending: a continuous-integration build of the Lean files is being run; the result will be recorded in a follow-up version.
+  The files were compiled in the author's development tree on 2026-12-25 with standard axioms only.

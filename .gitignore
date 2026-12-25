@@ -1,3 +1,9 @@
 target/
 *.swp
 .DS_Store
+lean/.lake/
+lean/build/
+out/
+*.olean
+*.ilean
+.lake/

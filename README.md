@@ -1,8 +1,10 @@
 # Lonely runner spectrum catalogue and exact checker
 
-Author: Vico Bonfioli (GitHub: ElVec1o). Version 0.1.0 (2026-12-24). Not peer reviewed. No priority is claimed for any value or list.
-Licence: code Apache-2.0, data and text CC-BY-4.0 (see `LICENSE.md`).
-Version DOI (0.1.0): 10.5281/zenodo.25607853; concept DOI (all versions): 10.5281/zenodo.25607852.
+Author: Vico Bonfioli (GitHub: ElVec1o). Version 0.2.0 (2026-12-25). Not peer reviewed. No priority is claimed for any value or list.
+Licence: code (Rust crate, Lean sources, scripts, workflow) Apache-2.0, data and text CC-BY-4.0 (see `LICENSE.md`).
+Version DOIs: 0.1.0 10.5281/zenodo.25607853; 0.2.0 recorded in a follow-up commit once minted; concept DOI (all versions): 10.5281/zenodo.25607852.
+
+**Lean check pending: a continuous-integration build of the Lean files is being run; the result will be recorded in a follow-up version.**
 
 ## What this is
 
@@ -10,7 +12,8 @@ For a finite set V of positive integers let ML(V) = max over real t of min over 
 
 1. **`lonely`**, a small Rust crate (library and command-line program, standard library only, exact integer arithmetic) that computes ML(V) as an exact fraction by **two independent algorithms**, decides ML(V) >= a/b exactly, and writes and re-checks **certificates** in the shape of the Lean lemma `isML_of_check` of the tight-sets repository;
 2. a **catalogue** of exact values in four tables (`data/`), each row checked by both algorithms, carrying a *value label* (how the value is checked) and each table carrying a *list-completeness label* (how complete the list is);
-3. the OEIS-style drafts of two sequences (`OEIS/drafts.md`), **not submitted**.
+3. the OEIS-style drafts of two sequences (`OEIS/drafts.md`), **not submitted**;
+4. (new in 0.2.0) **`lean/`**, Lean 4 sources (Lean `v4.30.0`, Mathlib `v4.30.0`) of a formal counterpart of the K(n) table T4 and of the failure of Kravitz's original spectrum conjecture for n = 1 (mod 6); see the section "Lean 4 formalisation" below.
 
 Nothing here bears on the truth of the lonely runner conjecture.
 
@@ -43,7 +46,7 @@ Both rely on the fact that ML(V) is a fraction b/(v+w) with v, w in V (so its re
 
 A certificate for "ML(V) = p/q" holds V, p, q with 0 < p and 2p <= q; a witness (v, s) with v in V and s < v; and a bound C >= 2 max V. It is accepted by `lonely check` iff the three integer conditions of the Lean lemma `LonelyNP.isML_of_check` hold: (i) for every w in V the Lean test `verify p q v s w` holds, i.e. with r = ((s q + p) w) mod (q v), p (q v) <= q r <= (q-p)(q v); (ii) v + w <= C for all v, w; (iii) for every c <= C and b <= c/2 with p c < q b, every pair (v', s') with v' in V, s' < v' fails `verify b c v' s' w` for some w in V. By the Lean theorem these data imply ML(V) = p/q as a real number. The checker re-runs exactly these integer tests; it uses neither Algorithm A nor Algorithm B and does not trust the program that wrote the certificate. For the two sets V1 = {1,5,6,11,16,17} and V2 = {1,2,3,4,5,7,18} the crate produces the same witness and the same C as the Lean proofs `V1_isML` (witness (16, 11), C = 34) and `V2_isML` (witness (5, 4), C = 36) of doi:10.5281/zenodo.25553522.
 
-`lonely emit-lean V [NAME]` prints a Lean snippet in the form of `V1_isML` (text only). **The snippet is not compiled by this repository and no Lean program was run to produce this release**; the Lean statements cited in the tables were read at source, not rebuilt.
+`lonely emit-lean V [NAME]` prints a Lean snippet in the form of `V1_isML` (text only). **The snippet is not compiled by this repository** and is not part of `lean/`; the Lean statements cited in the tables (labels `LEAN` of T1 to T3) were read at source in their own repositories, not rebuilt for this repository.
 
 ## The tables (data/)
 
@@ -60,7 +63,7 @@ Columns, the exact meaning of each label and the per-table completeness statemen
 
 **Window scans (T2).** `lonely scan n H` enumerates every primitive n-subset of [1,H] and reports those with ML <= 2/(2n+1). For n = 2..8 and H = 300, 300, 150, 75, 52, 34, 24 the numbers of sets enumerated are 27,397, 3,717,040, 18,794,451, 16,767,916, 20,115,725, 5,359,838 and 734,975, equal to the counts in Table 1 of doi:10.5281/zenodo.25553522; in every window no set has ML below 1/(n+1), and the tight sets found are exactly the T1 sets inside the window. In addition `lonely scan n 63 1/(n+1)` for n = 2..7 (1,227; 33,715; 557,815; 6,837,926; 67,154,179 and 550,524,108 primitive subsets of [1,63]) returns exactly the T1 sets with n elements and entries at most 63 (1, 1, 2, 2, 1 and 3 sets) and no set with ML below 1/(n+1); the output is `data/scan_tight_H63_n2-7.txt`. This reproduces the [1,63] census of the tight-sets paper for n <= 7; for n = 8..13 the census is cited, not rerun.
 
-**What the labels do not say.** `EXHAUSTIVE-TO-HEIGHT H` means all sets with entries at most H were examined; sets with larger entries are not covered. A `LEAN` row means a Lean statement of the value exists in a public repository; the match between the Lean statement and the row was done by reading the statement, and the Lean files were not rebuilt for this release.
+**What the labels do not say.** `EXHAUSTIVE-TO-HEIGHT H` means all sets with entries at most H were examined; sets with larger entries are not covered. A `LEAN` row means a Lean statement of the value exists in a public repository; the match between the Lean statement and the row was done by reading the statement, and those Lean files were not rebuilt for this repository. (The files in `lean/` are a different matter: they concern T4 only, see below.)
 
 ## How to verify a row independently
 
@@ -81,8 +84,26 @@ Columns, the exact meaning of each label and the per-table completeness statemen
 * The two algorithms were written by the same author team and rely on the same fact about ML (a maximum is a fraction with denominator at most 2 max V). They share no code, but they are not independent in the sense of different authors. The certificates are checked by a third routine that follows the Lean lemma.
 * Sets above 2^18 are refused; large sets are slow (see Limits).
 * The Lean snippet generator is untested against a Lean installation.
+* The Lean files in `lean/` were compiled in the author's development tree; their clean build in this repository is pending (status line at the top). They formalise the K(n) function and its law, not the Rust crate, and the formal statements are not human-reviewed against the mathematical statements.
 * The catalogue does not contain results for n >= 9 windows beyond the tight sets of T1, and it does not copy any third-party table. Where the same set appears in the literature this repository gives a citation in `value_ref` or `source_of_set`; the cited papers were not redistributed.
 * The data are not peer reviewed.
+
+## Lean 4 formalisation (`lean/`, new in 0.2.0)
+
+**Lean check pending: a continuous-integration build of the Lean files is being run; the result will be recorded in a follow-up version.** The files of `lean/` were compiled in the author's development tree on 2026-12-25 with standard axioms only (`propext`, `Classical.choice`, `Quot.sound`, or none); until a run of the workflow `.github/workflows/ci.yml` is recorded here, nothing in this section is a claim about a clean build of this repository. The workflow is triggered by hand only (`workflow_dispatch`). Layout and origin of every module: `lean/README.md`, `lean/VENDORED.md`; checks of the workflow: SHA-256 of every file, a source scan (no `sorry`, `native_decide`, `ofReduceBool`, `skipKernelTC` or added `axiom`), the 38 builds one target at a time (`scripts/ci/build.sh`), and `#print axioms` of 38 theorems (`scripts/ci/Axioms.lean`, `scripts/ci/axioms.py`). Never run a bare `lake build` on a small machine; build one target at a time as the script does.
+
+**What is machine-checked** (modules `LRSpectrumFull.SpectrumLaws.*`, unconditional; no hypothesis other than the stated arithmetic ones):
+
+* **The K-law value table.** `Kc n` is a computable Lean definition of the K(n) of table T4: the largest Fan-Sun excess `q - n b` of the one-entry values `ML({1..n} \ {r} u {m r}) = b/q` with `n/2 < r < n`, `m >= 2`, at least 1 (`KDefs`). `KTable1`..`KTable6` prove, by kernel `decide` (no `native_decide`), that `Kc n = Kformula n` for every `2 <= n <= 211`, where `Kformula n = (p-1)/2` for `n = 1 (mod 6)` with `p` the least prime not dividing `n-1`, and `Kformula n = 1` otherwise; in particular `Kc 211 = 5` (`Kc_211`) and the first exception `Kc 212 = 3` while the closed form gives 1 (`Kc_212`, `first_exception`). `KLaw` combines them as `Kc_table` and `lemmaA` (the law for `2 <= n <= 211`, including that `p` is the least prime not dividing `n-1`), proves `family_value_reduced` (every admissible one-entry value is `b/q` in lowest terms with `q = n b + famExc`, and `famExc <= Kc n`, `famExc_le_Kc`), `Kc_attained_mod6` (for `n = 1 (mod 6)`, `7 <= n <= 211`, the value K(n) is attained), and `family_fanSun61` (every such value has excess between 1 and `n/2`, so it satisfies Fan-Sun's Conjectures 6.1 and 1.3).
+* **Kravitz's original spectrum conjecture fails for every `n = 1 (mod 6)`, `n >= 7`** (`KravitzFails`: `kravitz_fails`, `kravitz_counterexample`, `kravitz_value_p`, `kravitz_excess`; instances `kravitz_fails_7`, `kravitz_fails_13`). With `p` the least prime not dividing `n-1` and `m = (p+1)/2`, the set `{1..n} \ {n-1} u {m (n-1)}` has `ML = (p+1)/((p+1)(n-1)+2p)`, in lowest terms, of excess `(p-1)/2 >= 2`, so the value is below `1/n` and is not of the form `s/(ns+1)`. The values for `n = 4, 6, 7` were known (for `n = 7`, value 3/23, Fan and Sun, Remark 6.2); no priority is claimed for the general statement. The conjecture is N. Kravitz, arXiv:1912.06034, Conjecture 1.2.
+* **Relation to table T4.** T4 has the rows `n = 3..211`; the 209 values of its `K` column coincide with `Kformula n` (checked for this release by comparing the file with the formula; this comparison is not a Lean theorem, and the Lean files do not read `data/T4_K.tsv`). The Lean statements therefore give a formal proof of the `K` column of T4, under the identification of `Kc` with the definition in `data/README.md`, which was made by reading both definitions. The columns `r`, `m`, `beta`, `ml` of T4 and the tables T1 to T3 are not covered by `lean/`. The Lean table also contains `n = 2` and `n = 212`, which T4 does not.
+* Also compiled: the counting half of a five-speed identity (`Count5.card_exc5`) and reformulations of Fan-Sun's conjectures as bounds on the denominator (`FanSun.repr_iff_bound`, `fanSun13_value_iff`, `fanSun61_value_iff`, `violation_bounds`). The imported modules `Sext6.Gap.*` (value of the one-entry family, Theorem V) and `Sext6.Gen5.*` (a five-speed classification certificate chain) are vendored (`lean/VENDORED.md`); they are not re-audited here beyond the axiom check of the key theorems.
+
+**Conditional.** `fanSun_gap` and `fanSun_violation_bounds` take `FanSun13 k` (Fan-Sun's Conjecture 1.3 for `k+1` speeds) as an explicit hypothesis; `count5_of_classif` takes `Classif5` (the five-speed classification as a `Finset` statement, not vendored here). Neither hypothesis is proved here, and these theorems say nothing unless the hypothesis holds.
+
+**Only a statement.** `SpectrumLaws.Statements` states, as Lean `Prop` definitions with no theorem about their truth, `KravitzConj` (Kravitz, Conjecture 1.2), `KravitzConj83` and `KravitzConj114` (Kravitz, Conjectures 8.3 and 11.4), `FanSun13` and `FanSun61` (Fan and Sun, arXiv:2306.10417, Conjectures 1.3 and 6.1), `GiriKravitzConj15` and `GiriKravitzProblem16` (Giri and Kravitz, arXiv:2304.01462, Conjecture 1.5 and Problem 1.6); `KLaw.C1Statement` (every `n`-set with `ML < 1/n` has Fan-Sun excess at most K(n), for `n` not 4 or 6) is a conjecture of the author and is only stated. The authors named above are credited for their statements; whether a Lean `Prop` matches the printed statement was checked by reading and is not human-reviewed. Comments in the Lean files refer to "internal report" letters (D, F, I, L): unpublished notes of the author that are not shipped.
+
+**Scope.** Nothing in `lean/` bears on the truth of the lonely runner conjecture or on any case of it. The Lean files are not connected to the Rust crate: the two share definitions and the T4 definition of K(n) only through the identification described above.
 
 ## Related deposits and sources
 
@@ -97,7 +118,7 @@ Every status statement in this repository (a row's label, a table's completeness
 
 ## AI disclosure
 
-Anthropic's Claude models produced the code, the data and the text of this repository under the direction of the author, Vico Bonfioli, who takes responsibility for it. No AI system is an author. No human expert has read this material. It has not been peer reviewed, and no priority is claimed.
+Anthropic's Claude models produced the code, the data, the Lean files, the workflow and the text of this repository under the direction of the author, Vico Bonfioli, who takes responsibility for it; the Lean kernel, not an AI system, is the check on the Lean proofs, and the correctness of the formal statements relative to the mathematical statements is not human-reviewed. No AI system is an author. No human expert has read this material. It has not been peer reviewed, and no priority is claimed.
 
 ## Citation
 
