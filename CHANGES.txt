@@ -22,3 +22,5 @@ Version 0.2.0 (2026-12-25): Lean 4 formalisation added.
 - No change to the Rust crate, the data tables or the certificates.
 - Lean check passed: GitHub Actions run 51849685493 (2026-12-25): BUILD PASS (38 modules), standard axioms only for the 38 key theorems. The first run (51846304252) failed before any Lean ran (build script not executable).
   The files were compiled in the author's development tree on 2026-12-25 with standard axioms only.
+
+Version DOI of this version: 10.5281/zenodo.25641494 (concept 10.5281/zenodo.25607852); recorded in README.md and CITATION.cff only.

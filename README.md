@@ -2,7 +2,7 @@
 
 Author: Vico Bonfioli (GitHub: ElVec1o). Version 0.2.0 (2026-12-25). Not peer reviewed. No priority is claimed for any value or list.
 Licence: code (Rust crate, Lean sources, scripts, workflow) Apache-2.0, data and text CC-BY-4.0 (see `LICENSE.md`).
-Version DOIs: 0.1.0 10.5281/zenodo.25607853; 0.2.0 recorded in a follow-up commit; concept DOI (all versions): 10.5281/zenodo.25607852.
+Version DOIs: 0.1.0 10.5281/zenodo.25607853; 0.2.0 10.5281/zenodo.25641494; concept DOI (all versions): 10.5281/zenodo.25607852.
 
 **Lean check: passed.** A clean build of the Lean files on GitHub Actions (run 51849685493, https://github.com/ElVec1o/lonely-runner-spectrum-catalogue/actions/runs/51849685493, 2026-12-25, about 6.5 minutes) built the 38 modules one target at a time with no error, and `#print axioms` of the 38 key theorems printed only subsets of `propext`, `Classical.choice`, `Quot.sound` (the job fails otherwise). A first run (51846304252) failed before any Lean ran, because the build script was not executable; the fix is the only change.
 
